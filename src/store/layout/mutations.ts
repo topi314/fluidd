@@ -2,7 +2,13 @@ import Vue from 'vue'
 import type { MutationTree } from 'vuex'
 import type { DiagnosticsCardContainer } from '../diagnostics/types'
 import { createState } from './state'
-import type { LayoutConfig, LayoutState, LayoutContainer } from './types'
+import {
+  type LayoutConfig,
+  type LayoutState,
+  type LayoutContainer,
+  isCameraCardConfig,
+  isIframeCardConfig
+} from './types'
 
 export const mutations = {
   /**
@@ -58,8 +64,11 @@ export const mutations = {
             const currentContainerComponents = currentLayout[containerKey] || []
 
             currentLayout[containerKey] = [
-              ...currentContainerComponents.filter(component =>
-                defaultComponentIds.has(component.id)
+              ...currentContainerComponents.filter(
+                component =>
+                  defaultComponentIds.has(component.id) ||
+                  isCameraCardConfig(component) ||
+                  isIframeCardConfig(component)
               ),
               ...defaultContainerComponents.filter(
                 component => !currentComponentIds.has(component.id)
