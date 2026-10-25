@@ -114,6 +114,12 @@ const routes: Array<RouteConfig> = [
     component: () => import('@/views/GcodePreview.vue'),
     ...defaultRouteConfig
   },
+  {
+    path: '/sidebar/:entryId',
+    name: 'sidebar_page',
+    component: () => import('@/views/SidebarPage.vue'),
+    meta: {}
+  },
   ...(import.meta.env.DEV
     ? [
         {

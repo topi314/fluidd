@@ -50,6 +50,14 @@
         </v-col>
 
         <v-col
+          v-if="inLayout && $scopedSlots['layout-actions']"
+          cols="auto"
+          align-self="center"
+        >
+          <slot name="layout-actions" />
+        </v-col>
+
+        <v-col
           cols="auto"
           align-self="center"
         >
