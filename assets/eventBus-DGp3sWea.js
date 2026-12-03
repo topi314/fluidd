@@ -1,0 +1,1 @@
+import{d as e,o as t}from"./vue-vendor-Z7N7VDGl.js";e();var n={bus:new t,$emit:(e,t={})=>{let r={open:!0,timeout:-1,...t};e&&(r.text=e),n.bus.$emit(`flashMessage`,r)}};export{n as t};
